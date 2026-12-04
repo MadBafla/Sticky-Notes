@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sticky Sheet</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1 id="sheet-name">Sticky Sheet</h1>
+      <p id="status" role="status">Starting…</p>
+    </div>
+    <nav>
+      <label>Notes per row
+        <select id="per-row"><option value="0">Auto</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+      </label>
+      <button id="add" type="button">Add note</button>
+      <button id="history-button" type="button">Last moves</button>
+      <button id="log-button" type="button">Error log</button>
+      <button id="setup-button" type="button">Spreadsheet</button>
+    </nav>
+  </header>
+
+  <div id="banner" hidden><span id="banner-text"></span> <button id="banner-button" type="button"></button></div>
+  <details id="warnings" hidden><summary></summary><ul></ul></details>
+  <main id="board"></main>
+
+  <dialog id="setup">
+    <h2>Choose a spreadsheet</h2>
+    <p id="account"></p>
+    <div class="row">
+      <button id="sign-in" type="button" class="primary">Sign in with Google</button>
+      <button id="switch-account" type="button">Use another account</button>
+    </div>
+    <fieldset id="choose">
+      <button id="pick" type="button" class="primary">Choose from Google Drive</button>
+      <label>Or paste a spreadsheet link
+        <input id="link" type="url" dir="ltr" placeholder="https://docs.google.com/spreadsheets/d/…">
+      </label>
+      <button id="open-link" type="button">Open link</button>
+      <label id="tab-label" hidden>Tab with the sticky notes <select id="tab"></select></label>
+    </fieldset>
+    <label>Check for changes every
+      <select id="interval"><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="30">30 seconds</option></select>
+    </label>
+    <p id="setup-error" class="error-text"></p>
+    <div class="row end">
+      <button id="use-tab" type="button" class="primary" hidden>Open this tab</button>
+      <button type="button" data-close>Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="editor">
+    <h2 id="editor-heading">Edit note</h2>
+    <label>Topic <input id="edit-title" dir="auto"></label>
+    <label>Subtopic (optional) <input id="edit-subtitle" dir="auto"></label>
+    <p class="field-name">Lines</p>
+    <ol id="edit-items"></ol>
+    <button id="add-line" type="button">Add line</button>
+    <p id="editor-notice" class="error-text"></p>
+    <div class="row end">
+      <button id="delete-note" type="button" class="danger">Delete note</button>
+      <span class="spacer"></span>
+      <button id="cancel-edit" type="button">Cancel</button>
+      <button id="save-note" type="button" class="primary">Save</button>
+    </div>
+  </dialog>
+
+  <dialog id="history">
+    <h2>Last 10 moves</h2>
+    <p>Restoring returns the sheet to how it was just before that move. Later changes, including other people's, are undone too.</p>
+    <ul id="history-list" class="list"></ul>
+    <div class="row end"><button type="button" data-close>Close</button></div>
+  </dialog>
+
+  <dialog id="log">
+    <h2>Error log</h2>
+    <p id="log-info"></p>
+    <ul id="log-list" class="list"></ul>
+    <div class="row end">
+      <button id="log-download" type="button">Download</button>
+      <button id="log-clear" type="button">Clear this browser's copy</button>
+      <button type="button" data-close>Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="error" role="alertdialog">
+    <h2>Something went wrong</h2>
+    <p id="error-context"></p>
+    <p id="error-message" dir="auto"></p>
+    <p id="error-time"></p>
+    <div class="row end"><button type="button" class="primary" data-close>OK</button></div>
+  </dialog>
+
+  <noscript>This site needs JavaScript.</noscript>
+  <script src="config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/log.js"></script>
+  <script src="js/google.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
